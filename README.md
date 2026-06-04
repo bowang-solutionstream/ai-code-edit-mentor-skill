@@ -35,6 +35,7 @@ The skill asks the agent to explain:
 
 - the responsibility owned by the code
 - the boundary it protects
+- a layered concept stack, from product/system reasoning down to lower-level SDE mechanisms
 - the evidence behind the reasoning
 - alternatives that were considered or plausibly rejected
 - validation and remaining uncertainty

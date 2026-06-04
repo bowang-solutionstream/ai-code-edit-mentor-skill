@@ -38,19 +38,42 @@ When the user seems unsure, add a short concept primer before the local code exp
 
 ## Pedagogical Layer
 
-When the code involves an architectural or design concept the user may not already own, teach the concept before explaining the local implementation.
+When the code involves architectural, runtime, data, or testing concepts the user may not already own, teach the concept before explaining the local implementation.
+
+Do not explain the whole menu every time. Pick the smallest concept stack that gives the user a complete learning loop:
+- One high-level product/system concept.
+- One architecture or responsibility-boundary concept.
+- One lower-level code mechanism.
+- One verification, debugging, or operations concept when relevant.
 
 Use this sequence:
 
-1. **Concept primer:** Define the pattern in plain language.
+1. **Concept stack:** Name the 2-5 concepts being taught and why they matter.
+2. **Concept primer:** Define each selected concept in plain language.
    - Example: "A projection service converts data from one domain shape into another product-facing shape."
-2. **Tiny concrete example:** Use one realistic input/output example from the code path.
+3. **Tiny concrete example:** Use one realistic input/output example from the code path.
    - Example: "A completed analysis run has raw observations; the product report needs metrics, confidence, and evidence references."
-3. **Local mapping:** Show where the concept appears in the current files.
-4. **What to ignore for now:** Tell the user which details are not needed for the current understanding.
-5. **Self-check question:** Give one question the user can use to test whether they understood the design.
+4. **Local mapping:** Show where the concepts appear in the current files.
+5. **What to ignore for now:** Tell the user which details are not needed for the current understanding.
+6. **Self-check question:** Give one question the user can use to test whether they understood the design.
 
 The explanation should make the user more capable the next time they see the same pattern.
+
+## Concept Menu
+
+Use this menu to select concepts worth teaching. Prefer depth on a few concepts over shallow coverage of every row.
+
+| Layer | Teaches | Concepts to choose from |
+| --- | --- | --- |
+| Product/system | Why the change matters outside the code | product truth, publishability, workflow state, acceptance criteria, backward compatibility, operator handoff |
+| Architecture | Where responsibility belongs | controller, route, BFF, service boundary, worker/job, lifecycle hook, adapter, provider client, repository, domain module |
+| Data/contract | What shape or contract is protected | DTO, schema, enum, state machine, mapper, normalization, versioning, migration, provenance, raw result vs usable result |
+| Runtime | How execution behaves in the real system | fan-out/fan-in, retry, timeout, fallback, queue, event listener, idempotency, concurrency, partial failure |
+| Safety/policy | What risk is controlled | auth, authorization, tenant isolation, validation, quality guard, rate limit, secret handling, egress-safe evidence |
+| Debuggability/ops | How future operators understand failures | logs, failure reason, audit row, telemetry, trace id, correlation id, persisted failed state, replay path |
+| Testing | How behavior is locked in | unit test, integration test, regression test, fixture, mock provider, contract test, smoke test, canary |
+
+For controller, route, hook, mapper, adapter, provider, persistence, or test-heavy edits, explain the lower-level mechanism explicitly. A good answer should teach both the big why and the concrete code pattern.
 
 ## Guided Reading Mode
 
@@ -158,7 +181,7 @@ Default to this structure:
 One paragraph on why this code exists or changed.
 
 **Concept Primer**
-The reusable engineering concept, explained before local details when useful.
+The selected concept stack, explained before local details when useful.
 
 **Evidence Used**
 Confirmed, inferred, and not-proven points.
@@ -206,6 +229,7 @@ Use these when helpful:
 - **Calibrate level:** If the user seems new to the area, explain the architectural concept before the local code mechanics.
 - **Give a tiny example:** "The input is a completed run with raw observations; the output is a versioned product record with evidence."
 - **Ask a self-check:** "If this lived in the campaign processor, what responsibility would the processor accidentally take on?"
+- **Layer concepts:** "High level: product truth. Mid level: service boundary. Low level: summary mapper and failed-state persistence."
 
 ## Good Answer Checklist
 
@@ -217,7 +241,8 @@ Before finalizing, check:
 - The answer teaches one reusable engineering idea.
 - The answer helps the user improve engineering judgment, not just understand one patch.
 - The answer briefs the reading path enough that the user does not have to read every file themselves.
-- The answer includes a concept primer, tiny example, or self-check when the code uses a non-obvious pattern.
+- The answer includes a concept stack, tiny example, and self-check when the code uses non-obvious patterns.
+- The answer explains at least one lower-level SDE mechanism when the edit involves controllers, hooks, adapters, mappers, persistence, provider clients, or tests.
 - Unknowns are named instead of smoothed over.
 
 ## Common Mistakes
